@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Flights - Online Flight Booking System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">✈️ FlightBooking</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="search_flight.html">Search Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flight Search Section -->
+    <section class="flight-search py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Search for Flights</h2>
+
+            <!-- Search Form -->
+            <div class="search-form">
+                <form id="searchForm">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="origin" class="form-label">From</label>
+                            <select class="form-control" id="origin" name="origin" required>
+                                <option value="">Select Origin</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Kolkata">Kolkata</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="destination" class="form-label">To</label>
+                            <select class="form-control" id="destination" name="destination" required>
+                                <option value="">Select Destination</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Kolkata">Kolkata</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="departure_date" class="form-label">Departure Date</label>
+                            <input type="date" class="form-control" id="departure_date" name="departure_date" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="passengers" class="form-label">Passengers</label>
+                            <select class="form-control" id="passengers" name="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Search Flights</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Search Results -->
+            <div id="searchResults" class="mt-5" style="display: none;">
+                <h3 class="mb-4">Available Flights</h3>
+                <div id="flightsList" class="row g-4">
+                    <!-- Flight cards will be populated here -->
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="text-center mt-4" style="display: none;">
+                <div class="spinner"></div>
+                <p class="mt-2">Searching for flights...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>✈️ FlightBooking</h5>
+                    <p>Your trusted partner for flight bookings.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="login.html" class="text-light">Login</a></li>
+                        <li><a href="register.html" class="text-light">Register</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Online Flight Booking System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // Set minimum date for departure
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('departure_date').setAttribute('min', today);
+
+        // Handle form submission
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('searchResults');
+            const flightsList = document.getElementById('flightsList');
+
+            // Show loading
+            loading.style.display = 'block';
+            results.style.display = 'none';
+
+            const formData = new FormData(this);
+
+            fetch('../backend/search_flight.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+
+                if (data.success) {
+                    results.style.display = 'block';
+                    displayFlights(data.flights);
+                } else {
+                    results.style.display = 'block';
+                    flightsList.innerHTML = '<div class="col-12"><div class="alert alert-info">No flights found for the selected criteria.</div></div>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loading.style.display = 'none';
+                results.style.display = 'block';
+                flightsList.innerHTML = '<div class="col-12"><div class="alert alert-danger">An error occurred while searching for flights.</div></div>';
+            });
+        });
+
+        function displayFlights(flights) {
+            const flightsList = document.getElementById('flightsList');
+            flightsList.innerHTML = '';
+
+            flights.forEach(flight => {
+                const flightCard = `
+                    <div class="col-12">
+                        <div class="flight-card">
+                            <div class="flight-info">
+                                <div class="flight-route">
+                                    <div class="time">${new Date(flight.departure_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                                    <div class="city">${flight.origin}</div>
+                                </div>
+                                <div class="flight-details">
+                                    <div class="airline">${flight.airline_name}</div>
+                                    <div class="flight-number">${flight.flight_number}</div>
+                                    <div class="duration">${calculateDuration(flight.departure_time, flight.arrival_time)}</div>
+                                </div>
+                                <div class="flight-route">
+                                    <div class="time">${new Date(flight.arrival_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                                    <div class="city">${flight.destination}</div>
+                                </div>
+                                <div class="flight-price">
+                                    <div class="price">₹${flight.price}</div>
+                                    <a href="booking.html?flight_id=${flight.flight_id}" class="btn btn-primary">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                flightsList.innerHTML += flightCard;
+            });
+        }
+
+        function calculateDuration(departure, arrival) {
+            const dep = new Date(departure);
+            const arr = new Date(arrival);
+            const diff = arr - dep;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            return `${hours}h ${minutes}m`;
+        }
+    </script>
+</body>
+</html>

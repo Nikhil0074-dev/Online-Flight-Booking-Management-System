@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Ticket - Online Flight Booking System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">✈️ FlightBooking</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="search_flight.html">Search Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- E-Ticket -->
+    <div class="container py-5">
+        <div class="ticket-container">
+            <div class="ticket-header">
+                <h3 class="mb-0">✈️ Flight E-Ticket</h3>
+                <p class="mb-0">Booking Reference: <span id="bookingRef"></span></p>
+            </div>
+
+            <div class="ticket-body">
+                <!-- Passenger Information -->
+                <div class="ticket-details">
+                    <h5>Passenger Information</h5>
+                    <div class="ticket-row">
+                        <span>Name:</span>
+                        <span id="passengerName"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Email:</span>
+                        <span id="passengerEmail"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Phone:</span>
+                        <span id="passengerPhone"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Seats Booked:</span>
+                        <span id="seatsBooked"></span>
+                    </div>
+                </div>
+
+                <!-- Flight Information -->
+                <div class="ticket-details">
+                    <h5>Flight Information</h5>
+                    <div class="ticket-row">
+                        <span>Flight Number:</span>
+                        <span id="flightNumber"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Airline:</span>
+                        <span id="airline"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>From:</span>
+                        <span id="origin"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>To:</span>
+                        <span id="destination"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Departure:</span>
+                        <span id="departureTime"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Arrival:</span>
+                        <span id="arrivalTime"></span>
+                    </div>
+                </div>
+
+                <!-- Booking Information -->
+                <div class="ticket-details">
+                    <h5>Booking Information</h5>
+                    <div class="ticket-row">
+                        <span>Booking Date:</span>
+                        <span id="bookingDate"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount"></span>
+                    </div>
+                    <div class="ticket-row">
+                        <span>Status:</span>
+                        <span id="status" class="badge bg-success"></span>
+                    </div>
+                </div>
+
+                <!-- QR Code Placeholder -->
+                <div class="text-center mt-4">
+                    <div style="width: 150px; height: 150px; background: #f8f9fa; border: 1px solid #dee2e6; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                        <span class="text-muted">QR Code</span>
+                    </div>
+                    <p class="mt-2 text-muted">Scan this code at the airport</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <button onclick="window.print()" class="btn btn-primary me-2">Print Ticket</button>
+                    <button onclick="downloadTicket()" class="btn btn-success me-2">Download PDF</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="alert alert-info mt-4">
+            <h6><i class="fas fa-info-circle"></i> Important Information</h6>
+            <ul class="mb-0">
+                <li>Please arrive at the airport at least 2 hours before departure for domestic flights.</li>
+                <li>Carry a valid government-issued photo ID proof.</li>
+                <li>Check-in closes 45 minutes before departure.</li>
+                <li>For any changes or cancellations, contact customer support.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>✈️ FlightBooking</h5>
+                    <p>Your trusted partner for flight bookings.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="search_flight.html" class="text-light">Search Flights</a></li>
+                        <li><a href="login.html" class="text-light">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Online Flight Booking System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // Get booking ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookingId = urlParams.get('booking_id');
+
+        if (bookingId) {
+            loadTicketDetails(bookingId);
+        } else {
+            window.location.href = 'index.html';
+        }
+
+        function loadTicketDetails(bookingId) {
+            fetch(`../backend/ticket.php?booking_id=${bookingId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const booking = data.booking;
+                        const flight = data.flight;
+
+                        document.getElementById('bookingRef').textContent = booking.booking_id;
+                        document.getElementById('passengerName').textContent = booking.passenger_name;
+                        document.getElementById('passengerEmail').textContent = booking.passenger_email;
+                        document.getElementById('passengerPhone').textContent = booking.passenger_phone;
+                        document.getElementById('seatsBooked').textContent = booking.seats_booked;
+
+                        document.getElementById('flightNumber').textContent = flight.flight_number;
+                        document.getElementById('airline').textContent = flight.airline_name;
+                        document.getElementById('origin').textContent = flight.origin;
+                        document.getElementById('destination').textContent = flight.destination;
+                        document.getElementById('departureTime').textContent = new Date(flight.departure_time).toLocaleString();
+                        document.getElementById('arrivalTime').textContent = new Date(flight.arrival_time).toLocaleString();
+
+                        document.getElementById('bookingDate').textContent = new Date(booking.booking_date).toLocaleDateString();
+                        document.getElementById('totalAmount').textContent = '₹' + booking.total_amount;
+                        document.getElementById('status').textContent = booking.status.charAt(0).toUpperCase() + booking.status.slice(1);
+                    } else {
+                        alert('Ticket not found');
+                        window.location.href = 'index.html';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error loading ticket details');
+                });
+        }
+
+        function downloadTicket() {
+            // Simple implementation - in a real system, this would generate a PDF
+            window.print();
+        }
+    </script>
+</body>
+</html>
